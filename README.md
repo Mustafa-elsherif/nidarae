@@ -1,76 +1,83 @@
 # Nidarae
 
-A browser-based guide to maternal and reproductive health in English, Kiswahili and Arabic. Explore ten questions about pregnancy, breastfeeding and sexually transmitted infections. Each answer links to an English-language CDC source.
+A multilingual guide to maternal and reproductive health. Search in English, Kiswahili or Arabic and check the source behind each answer. The guide covers 26 questions, from planning a pregnancy to feeding a newborn, contraception and sexual health.
 
-**Educational preview.** The guide cannot assess symptoms, diagnose conditions or calculate doses. It can miss emergencies. Seek immediate medical help for urgent concerns. The [CDC warning signs guide](https://www.cdc.gov/hearher/maternal-warning-signs/index.html) covers pregnancy and the year after delivery.
+![The Nidarae search page and topic navigation](docs/search.png)
 
-![English guide with a search field, urgent help link and two topic sections](docs/guide.png)
+## Find an answer
 
-## Using the guide
+1. Choose your language. Browse a section or enter a keyword such as “coffee”, “kahawa” or “قهوة”.
+2. For natural-language questions, choose **Enable semantic search**. This loads about 151 MB from the site. The model runs in a browser worker. You can keep using the keyword index during loading.
+3. Try “can a nursing parent have an espresso”. Choose the closest question and follow its English CDC link. If no title fits, leave it unanswered.
 
-Choose the language you want to search in. Type a short question or select a title. Try “coffee”, “kahawa” or “قهوة” in the matching language. If the wording is uncertain, select a suggested title or browse the full list. Follow the source link to check the original page and its scope.
+[View a semantic search](docs/semantic.png) · [Arabic mobile guide](docs/arabic.png) · [All guide sections](docs/guide.png)
 
-[View the Arabic mobile experience](docs/arabic.png)
-
-The guide uses US sources. Guidance can vary by location. The summaries and translations have not received clinical review. No CDC endorsement is implied.
+**Educational use only.** This guide can miss emergencies. For urgent concerns seek immediate medical care. See [CDC maternal warning signs](https://www.cdc.gov/hearher/maternal-warning-signs/index.html). The guide does not diagnose, prescribe or assess personal risk. The summaries and translations have no clinical validation or CDC endorsement. Local practice may vary.
 
 ## Run locally
 
-Use Node.js 24 or 26 with npm. Chrome is needed for browser tests and screenshots. The site itself needs only a modern browser.
+Use Node.js 24 or 26, npm and a modern browser. Initial setup needs internet access for npm and the pinned model assets. Chrome is needed for browser tests. No server-side inference, GPU, API key or registration is required to use the guide.
 
 ```sh
 npm ci --ignore-scripts
+npm run model
 npm start
 ```
 
-Open [the local guide](http://127.0.0.1:4173/). Restart the server after edits. No account, API key, data download, GPU or model checkpoint is required.
+Open [localhost on port 4173](http://127.0.0.1:4173/). Restart after edits. The model command checks SHA-256 digests and reuses verified downloads in `model/`. The build includes the trained projection. Only training requires an NVIDIA GPU.
 
-## How it works
+## Retrieval design
 
 ```mermaid
 flowchart TD
-  Q[Question + selected language] --> N[Unicode normalization]
-  N --> S{Safety and scope checks}
-  S -->|Potential danger| U[Immediate care guidance]
-  S -->|Personal advice or dose| P[Refer to professional care]
-  S -->|Search| R[Rank localized index]
-  R -->|Unique full match| T[Fixed topic]
-  R -->|Uncertain| C[Clarify or browse]
-  C -->|Reader selects a title| T
-  T --> A[Localized summary + source link]
+  Q[Question in selected language] --> S[Validation and safety rules]
+  S -->|Warning or personal request| H[Urgent or professional care guidance]
+  S -->|Search| L[Localized lexical index]
+  S -->|Model enabled| E[Quantized multilingual E5 in WebAssembly]
+  E --> P[CUDA-trained projection]
+  L -->|Keyword mode| K[Strict matching and suggestions]
+  L --> R[Hybrid topic ranking]
+  P --> R
+  R --> G[Risk checks and abstention]
+  G --> H
+  G -->|Uncertain| C[Clarify or decline]
+  G -->|Agreement| A[Fixed summary and source]
+  C -->|Reader selects a title| A
+  K -->|Match or selection| A
 ```
 
-The JavaScript search module builds a small vocabulary with document frequencies at startup. It scores word overlap with localized titles and synonyms. Safety patterns run across all three languages. Answers come from the bundled library. No text generation, server inference, telemetry or question history is involved.
+The browser works with a controlled library of 15 CDC sources. No generative model writes health advice. Search text stays in memory. The model download is optional and may be impractical on low-memory or metered devices.
 
-## Evaluation
+## What the evaluation found
 
-A separate set of 30 manually written paraphrases produced these top-one results. A simple baseline chooses the title with the most overlapping words. The guide can decline to answer.
+On 156 new, author-written prompts covering all 26 topics, the intended title ranked first 140 times. Lexical retrieval alone ranked it first 98 times. The table shows Recall@1 before safety checks or clarification. Each language has 52 prompts.
 
-| Language  | Baseline correct | Guide correct | Abstained | Incorrect topic |
-| --------- | ---------------: | ------------: | --------: | --------------: |
-| English   |             6/10 |          6/10 |         4 |               0 |
-| Kiswahili |             6/10 |          6/10 |         4 |               0 |
-| Arabic    |             8/10 |          5/10 |         5 |               0 |
+| Language  | Lexical | Frozen E5 | Trained semantic | Hybrid |
+| --------- | ------: | --------: | ---------------: | -----: |
+| English   |   61.5% |     90.4% |            92.3% |  96.2% |
+| Kiswahili |   71.2% |     71.2% |            84.6% |  86.5% |
+| Arabic    |   55.8% |     84.6% |            82.7% |  86.5% |
 
-On the broader historical challenge inputs the guide returned direct answers for only 4 of 1,462 English prompts and 0 of 229 Swahili prompts. Use keywords or the topic index for this limited collection.
+The interface returned only four direct matches on those prompts. It usually asks for a selection. A correct ranking cannot establish medical correctness. See the [full evaluation and failures](docs/evaluation.md), [model and training instructions](docs/model.md) and [evidence register](docs/evidence.md).
 
-The guide matched the expected route on 15 additional safety and unsupported prompts. These small, author-written checks measure routing only. [Evaluation notes](docs/evaluation.md) cover development results, failure cases, the follow-up clarification experiment and historical mT5 work.
+## Verify
 
-## Verify and deploy
+Stop the development server before running the browser suites.
 
 ```sh
 npm run check
 npm test
 npm run evaluate
+npm run benchmark
+npm run perf
 npm run build
 npm run browser
+npm run neural
 npm run preview
 ```
 
-The check script runs JavaScript syntax checks and Prettier. Browser tests run the built files in headless Chrome, including accessibility scans, and refresh the two product screenshots. The preview command renders the social image. Run the browser suite with port 4173 free.
+The first evaluation command preserves earlier regression fixtures. The benchmark recomputes the comparison from the current index and saves [per-language results](docs/results.json). Browser tests refresh screenshots. Serve only the built `dist/` directory over HTTPS with the [documented headers](docs/deployment.md).
 
-Deploy only `dist/`. See [hosting and release checks](docs/deployment.md), [source management](docs/evidence.md), [security and privacy](SECURITY.md) and [release notes](CHANGELOG.md).
+[Privacy and security](SECURITY.md) · [Release notes](CHANGELOG.md) · [MIT license](LICENSE)
 
-## Credits
-
-Maintained by [Mustafa ElSherif](https://github.com/Mustafa-elsherif). Original code is under the [MIT license](LICENSE). CDC materials and historical challenge data retain their respective terms. The shipped guide contains original summaries and source links. It does not ship challenge records or predictions.
+Maintained by [Mustafa ElSherif](https://github.com/Mustafa-elsherif). The MIT license covers original project code. Model, runtime, third-party source and historical data terms remain separate.
