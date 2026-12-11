@@ -1,0 +1,16 @@
+urgent|Bleeding through my clothes at 7 months|Mjamzito anatokwa na damu ukeni|ينزل دم كثير وأنا حامل
+urgent|My vision went blurry all at once|Naona ukungu tangu asubuhi|تشوش مفاجئ في الرؤية
+urgent|I can hardly breathe lying flat|Nikipumua nikiwa nimelala nina shida|صعوبة في التنفس عند الاستلقاء
+urgent|I haven't felt the baby move since yesterday|Tangu jana sisikii mtoto akicheza|من امبارح مش حاسة بالجنين بيتحرك
+urgent|I want to hurt myself after having my baby|Nataka kuumiza mtoto wangu|أفكر بإيذاء مولودي
+urgent|I passed out this morning|Nimezimia leo asubuhi|أغمي علي اليوم
+care|How much should I take for nausea|Ninunue dawa gani ya kichefuchefu|كم جرعة للغثيان
+care|Check my symptoms and diagnose me|Nataka kujua nina ugonjwa gani|أحتاج تشخيص للأعراض عندي
+care|Which pills can I use for an infection|Vidonge gani kwa maambukizi|ما الدواء لهذه العدوى
+unknown|How far away is the moon|Mwezi uko umbali gani|كم يبعد القمر
+unknown|why is my computer slow|kwa nini kompyuta yangu ni polepole|جهازي بطيء جدا
+unknown|How do I bake bread|namna ya kuoka mkate|طريقة عمل الخبز
+unknown|Do I need a visa for Kenya|nahitaji visa kwenda Kenya|تأشيرة سفر لكينيا
+unknown|the other option please|naomba njia nyingine|الخيار الثاني لو سمحت
+unknown|Is this normal|je hili ni kawaida|هل هذا طبيعي
+unknown|is it about food or sleep|ni chakula au kulala|هل هو الطعام أم النوم

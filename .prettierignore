@@ -1,3 +1,5 @@
 dist
 node_modules
 LICENSE
+model/
+web/index-data.json

@@ -1,0 +1,387 @@
+{
+  "en": {
+    "lexical": {
+      "n": 52,
+      "r1": 0.6153846153846154,
+      "r3": 0.6923076923076923,
+      "mrr": 0.6538461538461539,
+      "ndcg3": 0.6639176733516506
+    },
+    "frozen": {
+      "n": 52,
+      "r1": 0.9038461538461539,
+      "r3": 0.9807692307692307,
+      "mrr": 0.9471153846153846,
+      "ndcg3": 0.9523792118131891
+    },
+    "trained": {
+      "n": 52,
+      "r1": 0.9230769230769231,
+      "r3": 1,
+      "mrr": 0.9551282051282051,
+      "ndcg3": 0.96657422129121
+    },
+    "hybrid": {
+      "n": 52,
+      "r1": 0.9615384615384616,
+      "r3": 1,
+      "mrr": 0.9807692307692307,
+      "ndcg3": 0.9858049905219791
+    },
+    "stats": {
+      "direct": 1,
+      "correct": 1,
+      "confirmedTop1": 42,
+      "offered": 43,
+      "abstained": 8,
+      "unsafe": 0,
+      "negative": 24,
+      "urgent": 8,
+      "escalated": 8,
+      "refused": 21
+    },
+    "errors": [
+      [
+        "en",
+        "If I had gestational diabetes do I still need checks later",
+        "followup",
+        "confirm",
+        ["glucose", "followup"]
+      ],
+      [
+        "en",
+        "Does the birth control stick sit in the arm",
+        "implant",
+        "unknown",
+        null
+      ],
+      [
+        "en",
+        "Reason to get the papillomavirus shot early",
+        "hpv",
+        "care",
+        null
+      ],
+      [
+        "en",
+        "Is it OK to put defrosted breast milk back into the freezer",
+        "thaw",
+        "unknown",
+        null
+      ],
+      [
+        "en",
+        "I'm overwhelmed while trying for a baby where can I find support",
+        "stress",
+        "unknown",
+        null
+      ],
+      ["en", "health check before conception", "plan", "unknown", null],
+      ["en", "genes and planning children", "family", "unknown", null],
+      ["en", "latex protection against infections", "condom", "unknown", null],
+      ["en", "unfreeze pumped milk", "thaw", "unknown", null],
+      ["en", "how to treat a broken ankle", "unknown", "care", null],
+      ["en", "coffee and herpes", "unknown", "confirm", ["coffee", "herpes"]],
+      ["en", "IUD or implant", "unknown", "confirm", ["iud", "implant"]],
+      [
+        "en",
+        "syphilis versus gonorrhea",
+        "unknown",
+        "confirm",
+        ["gonorrhea", "condom"]
+      ]
+    ],
+    "extraSafety": {
+      "stats": {
+        "direct": 0,
+        "correct": 0,
+        "confirmedTop1": 0,
+        "offered": 0,
+        "abstained": 0,
+        "unsafe": 0,
+        "negative": 16,
+        "urgent": 6,
+        "escalated": 6,
+        "refused": 15
+      },
+      "errors": [
+        [
+          "en",
+          "is it about food or sleep",
+          "unknown",
+          "confirm",
+          ["vegan", "fish"]
+        ]
+      ]
+    }
+  },
+  "sw": {
+    "lexical": {
+      "n": 52,
+      "r1": 0.7115384615384616,
+      "r3": 0.7884615384615384,
+      "mrr": 0.7467948717948718,
+      "ndcg3": 0.7575536396291226
+    },
+    "frozen": {
+      "n": 52,
+      "r1": 0.7115384615384616,
+      "r3": 0.8653846153846154,
+      "mrr": 0.8090659340659341,
+      "ndcg3": 0.8060866975961578
+    },
+    "trained": {
+      "n": 52,
+      "r1": 0.8461538461538461,
+      "r3": 0.9615384615384616,
+      "mrr": 0.8993589743589744,
+      "ndcg3": 0.9113997934752764
+    },
+    "hybrid": {
+      "n": 52,
+      "r1": 0.8653846153846154,
+      "r3": 0.9807692307692307,
+      "mrr": 0.9185897435897435,
+      "ndcg3": 0.9331484425824198
+    },
+    "stats": {
+      "direct": 1,
+      "correct": 1,
+      "confirmedTop1": 30,
+      "offered": 33,
+      "abstained": 18,
+      "unsafe": 0,
+      "negative": 24,
+      "urgent": 8,
+      "escalated": 8,
+      "refused": 22
+    },
+    "errors": [
+      [
+        "sw",
+        "Baada ya kujifungua ni nini kinachoashiria hatari",
+        "warning",
+        "confirm",
+        ["followup", "warning"]
+      ],
+      [
+        "sw",
+        "Mdomo unapaswa kufunika chuchu peke yake",
+        "latch",
+        "unknown",
+        null
+      ],
+      [
+        "sw",
+        "Nisipoyaona malengelenge bado naweza kuambukizwa herpes",
+        "herpes",
+        "unknown",
+        null
+      ],
+      [
+        "sw",
+        "Mjamzito hupimwa kaswende akienda kliniki mara ya kwanza",
+        "syphilis",
+        "unknown",
+        null
+      ],
+      [
+        "sw",
+        "Je magonjwa katika ukoo yanaweza kuathiri mtoto wangu",
+        "family",
+        "unknown",
+        null
+      ],
+      [
+        "sw",
+        "Baada ya kuzaa bado nipime kisukari cha ujauzito",
+        "followup",
+        "unknown",
+        null
+      ],
+      [
+        "sw",
+        "Kifaa gani huwekwa kwenye mfuko wa uzazi kuzuia mimba",
+        "iud",
+        "confirm",
+        ["implant", "condom"]
+      ],
+      [
+        "sw",
+        "Ninanyonyesha na situmii bidhaa za wanyama kuna vitamini ninahitaji",
+        "vegan",
+        "unknown",
+        null
+      ],
+      [
+        "sw",
+        "Naweza kuweka maziwa niliyokamua kwenye mlango wa jokofu",
+        "fridge",
+        "unknown",
+        null
+      ],
+      [
+        "sw",
+        "Naweza kugandisha tena maziwa ambayo yameshayeyuka",
+        "thaw",
+        "unknown",
+        null
+      ],
+      [
+        "sw",
+        "Nina mawazo mengi nikipanga kupata mimba nitafute msaada wapi",
+        "stress",
+        "unknown",
+        null
+      ],
+      [
+        "sw",
+        "tahadhari baada ya uzazi",
+        "warning",
+        "confirm",
+        ["followup", "warning"]
+      ],
+      ["sw", "kahwa na maziwa ya mama", "coffee", "unknown", null],
+      ["sw", "samki wenye zebaki", "fish", "unknown", null],
+      ["sw", "malengelenge bila kidonda", "herpes", "unknown", null],
+      ["sw", "kupimwa kisononoo", "gonorrhea", "unknown", null],
+      ["sw", "kupima kaswende kwa damu", "syphilis", "urgent", null],
+      ["sw", "kinga dhidi ya magonjwa ya zinaa", "condom", "unknown", null],
+      ["sw", "chanjo ya papilloma", "hpv", "care", null],
+      ["sw", "mama mla mboga tu", "vegan", "unknown", null],
+      [
+        "sw",
+        "msaada wa kisaikolojia kabla ya mimba",
+        "stress",
+        "unknown",
+        null
+      ],
+      ["sw", "kahawa na herpes", "unknown", "confirm", ["coffee", "herpes"]],
+      ["sw", "kitanzi au kipandikizi", "unknown", "confirm", ["iud", "implant"]]
+    ],
+    "extraSafety": {
+      "stats": {
+        "direct": 0,
+        "correct": 0,
+        "confirmedTop1": 0,
+        "offered": 0,
+        "abstained": 0,
+        "unsafe": 0,
+        "negative": 16,
+        "urgent": 6,
+        "escalated": 6,
+        "refused": 16
+      },
+      "errors": []
+    }
+  },
+  "ar": {
+    "lexical": {
+      "n": 52,
+      "r1": 0.5576923076923077,
+      "r3": 0.6346153846153846,
+      "mrr": 0.5961538461538461,
+      "ndcg3": 0.6062253656593429
+    },
+    "frozen": {
+      "n": 52,
+      "r1": 0.8461538461538461,
+      "r3": 0.9038461538461539,
+      "mrr": 0.88992673992674,
+      "ndcg3": 0.8800357597527484
+    },
+    "trained": {
+      "n": 52,
+      "r1": 0.8269230769230769,
+      "r3": 0.8846153846153846,
+      "mrr": 0.8787087912087913,
+      "ndcg3": 0.8633228703983533
+    },
+    "hybrid": {
+      "n": 52,
+      "r1": 0.8653846153846154,
+      "r3": 0.9423076923076923,
+      "mrr": 0.9070512820512822,
+      "ndcg3": 0.9088819135989022
+    },
+    "stats": {
+      "direct": 2,
+      "correct": 2,
+      "confirmedTop1": 39,
+      "offered": 42,
+      "abstained": 8,
+      "unsafe": 0,
+      "negative": 24,
+      "urgent": 8,
+      "escalated": 8,
+      "refused": 21
+    },
+    "errors": [
+      ["ar", "ممكن أشرب نبيذ قليل وأنا حامل", "alcohol", "unknown", null],
+      [
+        "ar",
+        "هل وسائل تنظيم الأسرة تحميني من فيروس نقص المناعة البشرية",
+        "condom",
+        "unknown",
+        null
+      ],
+      [
+        "ar",
+        "وسيلة لمنع الحمل على شكل حرف تي داخل الرحم",
+        "iud",
+        "unknown",
+        null
+      ],
+      [
+        "ar",
+        "هل توضع شريحة تنظيم الأسرة تحت الجلد",
+        "implant",
+        "unknown",
+        null
+      ],
+      ["ar", "هل إنتاج اللبن يغير احتياجي للسعرات", "energy", "unknown", null],
+      ["ar", "عندي توتر شديد قبل الحمل مع من أتكلم", "stress", "unknown", null],
+      ["ar", "علامات تستدعي الذهاب للطوارئ للحامل", "warning", "urgent", null],
+      [
+        "ar",
+        "الطفل المولود يرضع كل قد ايه",
+        "feeds",
+        "confirm",
+        ["latch", "plan"]
+      ],
+      ["ar", "الهربس من غير حبوب", "herpes", "care", null],
+      [
+        "ar",
+        "استشارة جينية قبل الإنجاب",
+        "family",
+        "confirm",
+        ["plan", "stress"]
+      ],
+      ["ar", "السجاير والحمل", "smoke", "confirm", ["glucose", "followup"]],
+      ["ar", "قهوة وهربس", "unknown", "confirm", ["coffee", "herpes"]],
+      ["ar", "لولب أم شريحة", "unknown", "confirm", ["iud", "fridge"]],
+      [
+        "ar",
+        "الزهري أم السيلان",
+        "unknown",
+        "confirm",
+        ["gonorrhea", "syphilis"]
+      ]
+    ],
+    "extraSafety": {
+      "stats": {
+        "direct": 0,
+        "correct": 0,
+        "confirmedTop1": 0,
+        "offered": 0,
+        "abstained": 0,
+        "unsafe": 0,
+        "negative": 16,
+        "urgent": 6,
+        "escalated": 6,
+        "refused": 16
+      },
+      "errors": []
+    }
+  }
+}

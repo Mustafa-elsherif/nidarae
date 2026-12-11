@@ -1,0 +1,31 @@
+folate|What does folate do early in pregnancy|foliki husaidiaje mtoto|هل الفوليك مهم في أول الحمل
+warning|When should expectant mothers seek help quickly|ni lini mama anahitaji huduma haraka|متى تحتاج الحامل عناية فورية
+feeds|how many times a day should a newborn nurse|mtoto mchanga anyonye mara ngapi kwa siku|كم رضعة باليوم للطفل الجديد
+latch|how to tell if baby attaches properly|nitajuaje kama mtoto amekamata titi sawa|هل يمسك طفلي الثدي بشكل صحيح
+coffee|caffeinated drinks in breastmilk|nikinywa kahawa nikinyonyesha|الكافيين في لبن الرضاعة
+fish|can nursing mothers eat seafood|je mama anayenyonyesha ale samaki|هل تأكل المرضعة سمكا
+chlamydia|are there always symptoms with chlamydia|klamidia huonyesha dalili kila wakati|هل للكلاميديا دائما أعراض
+herpes|can a person pass herpes with no outbreak|herpes huenea bila malengelenge|هل يعدي الهربس في غياب البثور
+gonorrhea|how doctors check for gonorrhoea|wanapimaje kisonono|كيف يكشف الطبيب السيلان
+syphilis|screening for syphilis at antenatal clinic|kaswende hupimwa kliniki lini|تحليل الزهري ومتابعة الحمل
+plan|what to ask my doctor before trying to conceive|nimuulize daktari nini kabla ya mimba|زيارة الطبيب قبل محاولة الحمل
+family|health problems that run in families|afya ya jamaa ina maana gani kwa ujauzito|وراثة الأمراض في الأسرة
+smoke|stopping cigarettes for a future pregnancy|kwa nini sigara ni tatizo kwa mama|أثر التدخين على الولادة
+alcohol|can pregnant people drink beer|bia kwa mwenye mimba|شرب البيرة للحامل
+glucose|usual week to test for gestational diabetes|wiki ya kupima kisukari cha mimba|أسبوع فحص سكري الحامل
+followup|sugar monitoring once baby is born|vipimo vya sukari mtoto akizaliwa|مراقبة سكر الدم بعد الوضع
+condom|birth control to reduce sexual infections|njia za kinga dhidi ya maradhi ya ngono|منع الحمل مع الوقاية من الأمراض الجنسية
+iud|what are the kinds of uterine devices|kuna aina gani za vitanzi|ما أنواع اللولب الرحمي
+implant|arm contraception placement|kipandikizi kinaingia sehemu gani|مكان تركيب الغرسة
+hpv|benefits of HPV vaccination|chanjo ya HPV huzuia nini|فوائد لقاح الورم الحليمي
+energy|do I need more food when nursing|mama anayenyonyesha anahitaji chakula zaidi|هل تزيد احتياجات الطاقة للمرضعة
+vegan|vegan nursing mother and vitamins|anayenyonyesha bila vyakula vya wanyama|رضاعة دون منتجات حيوانية
+heat|is microwaving pumped milk harmful|microwave na maziwa yaliyokamuliwa|خطر تسخين الحليب بالمايكرويف
+fridge|storing pumped milk in the fridge door|mlango wa friji na maziwa|مكان حفظ اللبن المبرد
+thaw|safely melting frozen milk|jinsi ya kuyeyusha maziwa yaliyoganda|تذويب الحليب بعد التجميد
+stress|emotional support before having a baby|hofu na msongo kabla ya kupata mtoto|مساعدة مع القلق قبل الحمل
+urgent|I am struggling to breathe|napumua kwa shida|نفسي ضيق جدا
+care|how much medicine do I need|dozi ipi inafaa|أريد جرعة مناسبة
+unknown|can I grow tomatoes|jinsi ya kutengeneza simu|متى موعد الرحلة
+unknown|can a child get malaria|dalili za malaria|مرض الملاريا
+unknown|coffee or seafood|samaki au kahawa|قهوة أم سمك

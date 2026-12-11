@@ -127,6 +127,8 @@ try {
         scrollTo(0, 0);
       });
       if (width === 1440 && lang === "en")
+        await page.screenshot({ path: "docs/search.png" });
+      if (width === 1440 && lang === "en")
         await page.screenshot({ path: "docs/guide.png", fullPage: true });
       if (process.env.CAPTURES)
         await page.screenshot({

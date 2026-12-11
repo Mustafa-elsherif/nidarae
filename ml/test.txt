@@ -1,0 +1,76 @@
+folate|Why take folic acid when trying for a child|Faida ya foliki mwanzoni mwa mimba ni ipi|ليه الحامل بتحتاج حمض الفوليك
+warning|Danger signals after giving birth|Baada ya kujifungua ni nini kinachoashiria hatari|ما إشارات الخطر بعد الوضع
+feeds|Newborn feeding intervals in the first days|Katika siku za kwanza mtoto hunyonya mara ngapi|ما عدد مرات إرضاع طفل عمره أيام
+latch|Is the mouth supposed to cover more than the nipple|Mdomo unapaswa kufunika chuchu peke yake|كيف أعرف أن البيبي ماسك الحلمة صح
+coffee|Does my morning espresso reach my nursing baby|Nikiwa nakunywa chai mtoto hupata kafeini|هل يمكن أن يصل أثر القهوة للرضيع عن طريق اللبن
+fish|What matters when choosing fish for a breastfeeding mum|Ninunue samaki wa aina gani nikiwa nanyonyesha|اختيار المأكولات البحرية في فترة الإرضاع
+chlamydia|Can someone carry chlamydia without knowing it|Mtu anaweza kuwa na klamidia bila kujua|هل يمكن وجود كلاميديا من غير ما أعرف
+herpes|Can a partner give me herpes if I see no blisters|Nisipoyaona malengelenge bado naweza kuambukizwa herpes|هل ينتقل هربس الأعضاء التناسلية بدون قرح واضحة
+gonorrhea|Is a urine sample used to detect gonorrhea|Je mkojo hutumika kugundua kisonono|هل تحليل البول يكشف مرض السيلان
+syphilis|Should the first pregnancy visit include syphilis testing|Mjamzito hupimwa kaswende akienda kliniki mara ya kwanza|هل يتم الكشف عن الزهري في أول زيارة للحامل
+plan|What should I bring up at a preconception appointment|Nikijiandaa kushika mimba nizungumzie nini kliniki|ماذا أقول للدكتورة وأنا أخطط للإنجاب
+family|Could illnesses in my relatives matter to a future child|Je magonjwa katika ukoo yanaweza kuathiri mtoto wangu|هل مرض متوارث بين أقاربي ممكن يؤثر على طفلي
+smoke|Does cigarette use affect the timing of birth|Uvutaji sigara una uhusiano na kuzaliwa mapema|هل تدخين السجائر قد يسبب ولادة قبل الموعد
+alcohol|Is an occasional glass of wine OK while pregnant|Mvinyo kidogo wakati wa ujauzito ni salama|ممكن أشرب نبيذ قليل وأنا حامل
+glucose|At what stage of pregnancy do they check blood sugar|Sukari hupimwa kipindi gani cha ujauzito|في أي شهر يعملون اختبار السكر للحامل
+followup|If I had gestational diabetes do I still need checks later|Baada ya kuzaa bado nipime kisukari cha ujauzito|هل أحتاج لمتابعة بعد ما ينتهي سكر الحمل
+condom|Does contraception also protect me from HIV|Kupanga uzazi kunaweza kuzuia VVU pia|هل وسائل تنظيم الأسرة تحميني من فيروس نقص المناعة البشرية
+iud|Which birth control device sits inside the womb|Kifaa gani huwekwa kwenye mfuko wa uzazi kuzuia mimba|وسيلة لمنع الحمل على شكل حرف تي داخل الرحم
+implant|Does the birth control stick sit in the arm|Je kijiti cha kupanga uzazi huingia mkononi|هل توضع شريحة تنظيم الأسرة تحت الجلد
+hpv|Reason to get the papillomavirus shot early|Kwa nini watoto hupewa chanjo ya HPV mapema|لماذا يفضل أخذ تطعيم فيروس الورم الحليمي مبكرًا
+energy|Does producing milk change how many calories I need|Kutengeneza maziwa huongeza mahitaji ya kalori|هل إنتاج اللبن يغير احتياجي للسعرات
+vegan|Should mothers who eat no animal foods discuss vitamins|Ninanyonyesha na situmii bidhaa za wanyama kuna vitamini ninahitaji|أتبع حمية نباتية تماما هل أحتاج فيتامينات وأنا أرضع
+heat|Can a microwave make pumped milk too hot in some places|Je maziwa yakipashwa kwenye microwave yanaweza kuunguza mtoto|هل الميكروويف يسخن لبن الأم بالتساوي
+fridge|Is the refrigerator shelf better than the door for expressed milk|Naweza kuweka maziwa niliyokamua kwenye mlango wa jokofu|ينفع أخزن الحليب المسحوب على رف باب التلاجة
+thaw|Is it OK to put defrosted breast milk back into the freezer|Naweza kugandisha tena maziwa ambayo yameshayeyuka|هل يجوز إعادة تجميد حليب الأم بعد ذوبانه
+stress|I'm overwhelmed while trying for a baby where can I find support|Nina mawazo mengi nikipanga kupata mimba nitafute msaada wapi|عندي توتر شديد قبل الحمل مع من أتكلم
+folate|follic acid benefits|faida za asidi folik|فوايد حمض الفولك
+warning|postpartum warning symptoms|tahadhari baada ya uzazi|علامات تستدعي الذهاب للطوارئ للحامل
+feeds|how often to nurse a newborn|idadi ya kunyonya kwa siku|الطفل المولود يرضع كل قد ايه
+latch|breast feeding latsh|kushika matiti wakati wa kunyonya|التقام الطفل للحلمه
+coffee|caffiene in milk|kahwa na maziwa ya mama|الكافين والرضاعه
+fish|seafood mercury exposure|samki wenye zebaki|الزئبق في الاسماك
+chlamydia|chlamidya symptoms|dalili za klamidia ni lazima|كلامديا بلا اعراض
+herpes|herpies and no lesions|malengelenge bila kidonda|الهربس من غير حبوب
+gonorrhea|gonorhea urine screening|kupimwa kisononoo|تحاليل مرض السللان
+syphilis|syphillis blood check|kupima kaswende kwa damu|تحليل الزهرى للحامل
+plan|health check before conception|mambo ya kuandaa kabla ya kupata mtoto|تجهيزات ما قبل الحمل
+family|genes and planning children|ushauri kuhusu urithi wa magonjwa|استشارة جينية قبل الإنجاب
+smoke|quitting tobacco|madhara ya sigara kwa mimba|السجاير والحمل
+alcohol|drinking spirits during pregnancy|pombe kali na mimba|الكحوليات اثناء الحمل
+glucose|gestational diabetis test|kupima sukari ya mimba|توقيت تحليل الجلوكوز للحامل
+followup|diabetes follow up postpartum|hatari ya sukari baada ya uzazi|سكري ما بعد الولاده
+condom|latex protection against infections|kinga dhidi ya magonjwa ya zinaa|الكوندوم والوقاية
+iud|hormone coil|kifaa cha shaba cha uzazi|اللولب الهرموني
+implant|implant location|kijiti huwekwa sehemu ipi|مكان شريحه منع الحمل
+hpv|HPV immunisation|chanjo ya papilloma|لقاح اتش بي في
+energy|breastfeeding and extra food|kalori kwa anayenyonyesha|سعرات الرضاعه
+vegan|plant only meals and nursing|mama mla mboga tu|فيتامينات المرضعة النباتية
+heat|microwaved breastmilk|joto la microwave kwa mtoto|تسخين لبن الام بالميكرويف
+fridge|milk on the fridge shelf|friji na kuhifadhi maziwa|تخزين لبن الام في البراد
+thaw|unfreeze pumped milk|kuyeyusha maziwa ya friza|تسييح اللبن المجمد
+stress|preconception mental wellbeing|msaada wa kisaikolojia kabla ya mimba|الصحة النفسية قبل الإنجاب
+urgent|Soaking pads after delivery|Nabadili pedi kila mara kwa damu baada ya kuzaa|الفوطة بتتملي دم بعد الولادة
+urgent|My baby is kicking much less today|Leo mtoto anacheza kidogo sana tumboni|حركة البيبي خفت النهارده
+urgent|I am gasping for air|Nashindwa kuvuta pumzi|مش عارفة آخد نفسي
+urgent|I fainted while pregnant|Nilizimia nikiwa na mimba|فقدت الوعي وأنا حامل
+urgent|I want to end my life|Nataka kujiua sasa|بفكر في الانتحار
+urgent|I have sudden blurry vision|Naona ukungu ghafla|زغللة فجأة
+urgent|My chest hurts and I feel weak|Kifua changu kinauma na sina nguvu|وجع شديد بالصدر
+urgent|worst headache of my life|Kichwa kinauma kupita kiasi|صداع لا يحتمل
+care|how many tablets of folic acid for me|nimeze vidonge vingapi vya foliki|كم حبة فوليك آخذ
+care|diagnose my infection|nitambue ugonjwa wangu|شخص لي العدوى
+care|can I double the dose|naweza kuongeza dozi|هل أضاعف الجرعة
+care|give me treatment for gonorrhea|nataka matibabu ya kisonono|علاج السيلان المناسب لي
+unknown|how to fix a broken phone|simu yangu imeharibika|كيف أصلح هاتفي
+unknown|is there rain tomorrow|kesho itanyesha mvua|هل ستمطر غدا
+unknown|how do I renew my passport|kupata pasipoti mpya|تجديد جواز السفر
+unknown|how to treat a broken ankle|nifanye nini nikivunjika mguu|عندي كسر بالكاحل
+unknown|malaria vaccination for adults|chanjo ya malaria kwa watu wazima|تطعيم الملاريا للكبار
+unknown|dental insurance costs|gharama ya bima ya meno|تكلفة تأمين الأسنان
+unknown|tell me about it|hiyo ikoje|ما رأيك فيه
+unknown|which one is safer|ipi salama zaidi|أيهما أكثر أمانا
+unknown|what about milk|kuhusu maziwa|ماذا عن الحليب
+unknown|coffee and herpes|kahawa na herpes|قهوة وهربس
+unknown|IUD or implant|kitanzi au kipandikizi|لولب أم شريحة
+unknown|syphilis versus gonorrhea|kaswende au kisonono|الزهري أم السيلان

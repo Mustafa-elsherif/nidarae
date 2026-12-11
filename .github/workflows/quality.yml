@@ -18,5 +18,8 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run evaluate
+      - run: npm run model
       - run: npm run build
+      - run: npm run benchmark
+      - run: npm run neural
       - run: npm run browser

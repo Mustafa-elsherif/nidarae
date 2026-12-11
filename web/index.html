@@ -37,11 +37,15 @@
               dir="auto"
               spellcheck="false"
               autocorrect="off"
-              maxlength="301"
+              maxlength="4096"
             /><button id="submit"></button>
           </div>
         </form>
         <small id="local"></small>
+        <div class="model">
+          <button id="enable" aria-describedby="engine"></button
+          ><small id="engine" role="status"></small>
+        </div>
       </section>
       <aside>
         <strong id="attention"></strong> <span id="notice"></span>
@@ -62,9 +66,16 @@
         </div>
         <button id="reset"></button>
       </article>
+      <nav id="sections"></nav>
       <section class="index">
+        <h2 id="planning"></h2>
+        <div id="before"></div>
         <h2 id="browse"></h2>
         <div id="list"></div>
+        <h2 id="feeding"></h2>
+        <div id="milk"></div>
+        <h2 id="contraception"></h2>
+        <div id="methods"></div>
         <h2 id="infection"></h2>
         <div id="sti"></div>
       </section>

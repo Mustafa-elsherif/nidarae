@@ -1,9 +1,13 @@
 {
   "name": "nidarae",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "model": "node ml/assets.js --download",
+    "perf": "node ml/perf.js",
+    "benchmark": "node ml/embed.js --test && node ml/evaluate.js",
+    "neural": "node tests/neural.js",
     "check": "node tests/check.js && prettier --check .",
     "preview": "node tests/preview.js",
     "build": "node build.js",
@@ -13,7 +17,9 @@
     "start": "node serve.js"
   },
   "devDependencies": {
+    "@huggingface/tokenizers": "0.2.0",
     "axe-core": "4.14.1",
+    "onnxruntime-web": "1.31.1",
     "playwright": "1.66.0",
     "prettier": "3.10.2"
   }

@@ -19,6 +19,22 @@ for (const l of languages)
           herpes: 5,
           gonorrhea: 6,
           syphilis: 7,
+          plan: 8,
+          family: 8,
+          smoke: 8,
+          alcohol: 9,
+          glucose: 10,
+          followup: 10,
+          condom: 11,
+          iud: 11,
+          implant: 11,
+          hpv: 12,
+          energy: 3,
+          vegan: 13,
+          heat: 14,
+          fridge: 14,
+          thaw: 14,
+          stress: 8,
         }[topic.id],
       );
       assert.equal(new URL(sources[topic.source].url).hostname, "www.cdc.gov");
@@ -39,9 +55,11 @@ test("no suggestions for high risk or personal requests", () => {
 test("validation and unsupported content", () => {
   for (const q of [null, {}, "", " ".repeat(8), "?", "x".repeat(301)])
     assert.equal(search(q, "en"), "invalid");
+  assert.equal(search("bleeding " + "x".repeat(301), "en"), "urgent");
   assert.equal(search("coffee", "de"), "invalid");
   for (const q of [
     "fish and coffee",
+    "malaria vaccination",
     "coffee aspirin",
     "<script>alert()</script>",
     "coffee for cancer",
@@ -53,6 +71,8 @@ test("validation and unsupported content", () => {
 });
 test("normalization and escalation before search", () => {
   for (const [q, l, id] of [
+    ["أغمي علي اليوم", "ar", "urgent"],
+    ["تشوش مفاجئ في الرؤية", "ar", "urgent"],
     ["دَمٌ غزير", "ar", "urgent"],
     ["النّزيف", "ar", "urgent"],
     ["فَوَائد حَمض الفوليك", "ar", "folate"],

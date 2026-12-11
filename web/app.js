@@ -1,6 +1,51 @@
 import { topics, sources } from "./library.js";
 import { search, suggestions } from "./search.js";
 const ui = {
+  planning: ["Planning a pregnancy", "Kujiandaa kwa ujauzito", "التخطيط للحمل"],
+  feeding: ["Breastfeeding", "Kunyonyesha", "الرضاعة الطبيعية"],
+  contraception: ["Contraception", "Uzazi wa mpango", "منع الحمل"],
+  confirm: [
+    "Which question did you mean?",
+    "Ulimaanisha swali gani?",
+    "أي سؤال تقصدين؟",
+  ],
+  choose: [
+    "Select a guide entry to read its answer and source.",
+    "Chagua swali ili kuona jibu na chanzo.",
+    "اختاري سؤالًا لقراءة الإجابة ومصدرها.",
+  ],
+  enable: [
+    "Enable semantic search",
+    "Washa utafutaji kwa maana",
+    "تفعيل البحث بالمعنى",
+  ],
+  download: [
+    "Optional 151 MB download. Matches similar wording on this device.",
+    "Pakua MB 151 ukipenda kutafuta kwa maana kwenye kifaa hiki.",
+    "تنزيل اختياري بحجم ١٥١ ميغابايت لمطابقة المعنى على جهازك.",
+  ],
+  ready: [
+    "Semantic search on",
+    "Utafutaji kwa maana umewashwa",
+    "البحث بالمعنى مفعل",
+  ],
+  loading: [
+    "Loading language model…",
+    "Inapakia modeli ya lugha…",
+    "جارٍ تحميل النموذج…",
+  ],
+  working: [
+    "Finding related questions…",
+    "Inatafuta maswali yanayohusiana…",
+    "جارٍ البحث عن أسئلة مشابهة…",
+  ],
+  off: ["Turn off", "Zima", "إيقاف"],
+  failed: [
+    "Could not load. Keyword search still works.",
+    "Imeshindwa kupakia. Tumia maneno muhimu.",
+    "تعذر التحميل. يمكنك البحث بالكلمات.",
+  ],
+
   section: [
     "Maternal & reproductive health",
     "Afya ya mama na uzazi",
@@ -12,9 +57,9 @@ const ui = {
     "ماذا تريدين أن تعرفي؟",
   ],
   label: [
-    "Search the 10 questions below by keyword",
-    "Tafuta kwa neno katika maswali 10 hapa chini",
-    "ابحثي بكلمة في الأسئلة العشرة أدناه",
+    "Search 26 questions or browse by topic",
+    "Tafuta katika maswali 26 au chagua mada",
+    "ابحثي ضمن ٢٦ سؤالًا أو اختاري موضوعًا",
   ],
   example: [
     "Try “coffee” or “folic acid”",
@@ -39,9 +84,9 @@ const ui = {
     "علامات الخطر (CDC، بالإنجليزية) ↗",
   ],
   browse: [
-    "Pregnancy & breastfeeding",
-    "Ujauzito na kunyonyesha",
-    "الحمل والرضاعة الطبيعية",
+    "Pregnancy & recovery",
+    "Ujauzito na baada ya kujifungua",
+    "الحمل وما بعد الولادة",
   ],
   infection: [
     "Sexually transmitted infections",
@@ -60,9 +105,9 @@ const ui = {
     "مصادر الإجابات والخصوصية",
   ],
   method: [
-    "This educational guide matches words in the selected language to ten fixed summaries of US CDC information. Translations have no clinical review or CDC endorsement. It can miss emergencies. The app does not store or send questions. Your host can see page requests. External links open CDC sites with their own privacy practices.",
-    "Mwongozo huu wa elimu unalinganisha maneno ya lugha uliyochagua na muhtasari kumi wa taarifa za CDC ya Marekani. Tafsiri hazijakaguliwa na wataalamu wa afya wala kuidhinishwa na CDC. Dharura zinaweza kukosa kutambuliwa. Programu haihifadhi wala kutuma maswali. Mwenye seva anaweza kuona maombi ya kurasa. Viungo vya CDC vina sera zao za faragha.",
-    "يطابق الدليل التثقيفي الكلمات باللغة المختارة مع عشرة ملخصات لمعلومات المراكز الأمريكية لمكافحة الأمراض والوقاية منها. لم تخضع الترجمات لمراجعة سريرية أو اعتماد من المراكز. قد لا يكتشف الدليل حالات الطوارئ. لا يحفظ التطبيق الأسئلة أو يرسلها. يمكن للمضيف رؤية طلبات الصفحات. للمواقع الخارجية سياسات خصوصية خاصة بها.",
+    "This educational guide matches words in the selected language to 26 fixed summaries of US CDC information. Translations have no clinical review or CDC endorsement. It can miss emergencies. The app does not store or send questions. Your host can see page requests. External links open CDC sites with their own privacy practices.",
+    "Mwongozo huu wa elimu unalinganisha maneno ya lugha uliyochagua na muhtasari 26 wa taarifa za CDC ya Marekani. Tafsiri hazijakaguliwa na wataalamu wa afya wala kuidhinishwa na CDC. Dharura zinaweza kukosa kutambuliwa. Programu haihifadhi wala kutuma maswali. Mwenye seva anaweza kuona maombi ya kurasa. Viungo vya CDC vina sera zao za faragha.",
+    "يطابق الدليل التثقيفي الكلمات باللغة المختارة مع ٢٦ ملخصًا لمعلومات المراكز الأمريكية لمكافحة الأمراض والوقاية منها. لم تخضع الترجمات لمراجعة سريرية أو اعتماد من المراكز. قد لا يكتشف الدليل حالات الطوارئ. لا يحفظ التطبيق الأسئلة أو يرسلها. يمكن للمضيف رؤية طلبات الصفحات. للمواقع الخارجية سياسات خصوصية خاصة بها.",
   ],
   status: [
     "Educational information only • No diagnosis or treatment",
@@ -105,21 +150,85 @@ const language = el("language"),
   query = el("query"),
   article = document.querySelector("article");
 const t = (key) => ui[key][language.selectedIndex];
+const groups = [
+  ["planning", "before", "plan family folate stress smoke alcohol"],
+  ["browse", "list", "warning glucose followup"],
+  ["feeding", "milk", "feeds latch coffee fish energy vegan fridge thaw heat"],
+  ["contraception", "methods", "condom iud implant"],
+  ["infection", "sti", "chlamydia herpes gonorrhea syphilis hpv"],
+];
+let worker,
+  token = 0,
+  mode = "download",
+  timer;
+function controls() {
+  el("engine").textContent = t(mode);
+  el("enable").textContent = t(worker ? "off" : "enable");
+}
+function stop(state = "download") {
+  token++;
+  clearTimeout(timer);
+  worker?.terminate();
+  worker = null;
+  mode = state;
+  controls();
+}
+el("enable").onclick = () => {
+  if (worker) return stop();
+  mode = "loading";
+  try {
+    worker = new Worker("./worker.js", { type: "module" });
+    controls();
+    timer = setTimeout(() => stop("failed"), 300000);
+    const active = worker;
+    worker.onerror = () => {
+      if (active === worker) stop("failed");
+    };
+    worker.onmessage = ({ data }) => {
+      if (active !== worker) return;
+      if (data.error) return stop("failed");
+      if (data.ready) {
+        clearTimeout(timer);
+        mode = "ready";
+        controls();
+      }
+      if (data.progress)
+        el("engine").textContent = t("loading") + " " + data.progress + "%";
+      if (data.token === token) {
+        clearTimeout(timer);
+        controls();
+        show(data.result.route, data.result.choices ?? []);
+      }
+    };
+  } catch {
+    stop("failed");
+  }
+};
+function cancelSearch() {
+  token++;
+  if (mode === "ready") {
+    clearTimeout(timer);
+    controls();
+  }
+}
 function clear() {
+  cancelSearch();
   query.value = "";
   article.hidden = true;
   for (const b of document.querySelectorAll(".index button"))
     b.removeAttribute("aria-current");
 }
-function show(key) {
+function show(key, choices) {
+  cancelSearch();
   const topic = topics.find((x) => x.id === key);
   const row = topic?.[language.value];
   el("result").textContent = row?.title ?? t(key);
   el("answer").textContent =
-    row?.answer ?? t(key === "urgent" ? "help" : "retry");
+    row?.answer ??
+    t(key === "confirm" ? "choose" : key === "urgent" ? "help" : "retry");
   el("suggestions").replaceChildren();
-  if (key === "unknown") {
-    for (const id of suggestions(query.value, language.value)) {
+  if (key === "unknown" || key === "confirm") {
+    for (const id of choices ?? suggestions(query.value, language.value)) {
       const button = document.createElement("button");
       button.textContent = topics.find((x) => x.id === id)[
         language.value
@@ -153,10 +262,23 @@ function render() {
   for (const k in ui) if (el(k)) el(k).textContent = t(k);
   query.placeholder = t("example");
   el("warning").href = sources[0].url;
-  for (const [id, items] of [
-    ["list", topics.slice(0, 6)],
-    ["sti", topics.slice(6)],
-  ])
+  controls();
+  el("sections").replaceChildren(
+    ...groups.map(([key]) => {
+      const link = document.createElement("a");
+      link.textContent = t(key);
+      link.href = "#" + key;
+      return link;
+    }),
+  );
+  for (const old of document.querySelectorAll(".return")) old.remove();
+  for (const [, id, ids] of groups) {
+    const back = document.createElement("a");
+    back.className = "return";
+    back.href = "#query";
+    back.textContent = "↑ " + t("submit");
+    el(id).after(back);
+    const items = ids.split(" ").map((key) => topics.find((t) => t.id === key));
     el(id).replaceChildren(
       ...items.map((topic) => {
         const button = document.createElement("button");
@@ -169,6 +291,7 @@ function render() {
         return button;
       }),
     );
+  }
   document.querySelector("main").hidden = false;
 }
 language.disabled = false;
@@ -181,12 +304,21 @@ el("reset").onclick = () => {
   query.focus();
 };
 query.oninput = () => {
+  cancelSearch();
   article.hidden = true;
   for (const b of document.querySelectorAll(".index button"))
     b.removeAttribute("aria-current");
 };
 document.querySelector("form").onsubmit = (e) => {
   e.preventDefault();
-  show(search(query.value, language.value));
+  const q = query.value,
+    lang = language.value;
+  const route = search(q, lang);
+  if (mode !== "ready" || ["care", "urgent", "invalid"].includes(route))
+    return show(route);
+  el("engine").textContent = t("working");
+  clearTimeout(timer);
+  timer = setTimeout(() => stop("failed"), 15000);
+  worker.postMessage({ q, lang, token: ++token });
 };
 render();

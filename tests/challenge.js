@@ -80,7 +80,7 @@ for (const [i, lang] of languages.entries()) {
     wrong = 0,
     routed = 0;
   const misses = [];
-  for (const { id } of topics) {
+  for (const id of Object.keys(examples)) {
     const q = examples[id][i],
       got = search(q, lang);
     base += Number(baseline(q, lang) === id);

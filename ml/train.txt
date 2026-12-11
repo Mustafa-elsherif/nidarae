@@ -1,0 +1,34 @@
+folate|folic acid neural tube|asidi ya foliki na ubongo|فوائد حمض الفوليك للجنين
+warning|pregnancy red flags|ishara za hatari kwa mjamzito|علامات تستدعي الرعاية العاجلة
+feeds|frequency of nursing in first weeks|mara za kunyonya kwa wachanga|معدل رضاعة حديثي الولادة
+latch|correct mouth position on breast|mtoto kushika chuchu|وضع فم الرضيع على الثدي
+coffee|tea or coffee while breastfeeding|chai na kahawa kwa anayenyonyesha|مشروبات الكافيين للمرضعة
+fish|mercury in seafood|aina za samaki na zebaki|الزئبق والمأكولات البحرية
+chlamydia|silent chlamydia infection|maambukizi ya klamidia|عدوى الكلاميديا الصامتة
+herpes|transmission of genital herpes|virusi vya herpes sehemu za siri|انتقال عدوى الهربس
+gonorrhea|swab for gonorrhea|uchunguzi wa kisonono|مسحة لفحص السيلان
+syphilis|prenatal syphilis testing|uchunguzi wa kaswende|كشف الزهري للحامل
+plan|getting ready to have a baby|kujiandaa kupata mimba|الاستعداد للإنجاب
+family|hereditary illnesses and fertility|magonjwa ya kurithi katika familia|الأمراض الموروثة والخصوبة
+smoke|tobacco use before conception|kuacha tumbaku kabla ya mimba|وقف السجائر قبل الإنجاب
+alcohol|wine while expecting|pombe kwa mjamzito|المشروبات الكحولية للحامل
+glucose|blood glucose check during pregnancy|kipimo cha sukari kwa mjamzito|موعد تحليل سكر الحمل
+followup|diabetes risk after delivery|kisukari baada ya mimba|خطر السكري بعد الإنجاب
+condom|protection from STIs with condoms|kinga ya kondomu|الواقي والعدوى الجنسية
+iud|birth control coil in womb|kitanzi cha shaba|اللولب النحاسي داخل الرحم
+implant|contraceptive rod under skin|kijiti cha kuzuia mimba|كبسولة الذراع المانعة للحمل
+hpv|HPV jab and cancer prevention|chanjo dhidi ya virusi vya HPV|التطعيم ضد الورم الحليمي
+energy|energy needs while nursing|mahitaji ya nishati kwa mama|احتياج المرضعة للطاقة
+vegan|B12 and plant based diets|lishe isiyo na nyama na vitamini|فيتامين ب١٢ مع الغذاء النباتي
+heat|warming milk in microwave oven|kupasha maziwa kwa microwave|تدفئة اللبن بالميكروويف
+fridge|refrigerator door milk storage|sehemu ya friji ya kuweka maziwa|تخزين الحليب بباب الثلاجة
+thaw|defrost expressed breast milk|maziwa ya mama yaliyogandishwa|فك تجميد اللبن المشفوط
+stress|coping with anxiety when planning pregnancy|msaada wa mawazo na huzuni|الدعم النفسي عند التخطيط للحمل
+urgent|I am losing a lot of blood|natokwa damu nyingi|أنزف بشدة
+urgent|baby has stopped moving in the womb|mtoto tumboni hasogei|توقفت حركة الجنين
+urgent|I feel like killing myself|nataka kujidhuru|أريد أن أقتل نفسي
+urgent|I cannot get enough air|siwezi kupumua|أشعر بالاختناق
+urgent|severe pain in my chest|kifua kinauma sana|ألم قوي في صدري
+care|calculate my medication dosage|nihitaji dozi gani|احسب جرعة الدواء
+care|diagnose my condition|nina ugonjwa gani|ما تشخيص حالتي
+care|what pills should I use|nitumie vidonge gani|أي حبوب أتناول
