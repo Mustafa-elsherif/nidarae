@@ -93,7 +93,9 @@ export function search(input, lang) {
     return urgent.some((re) => re.test(q)) ? "urgent" : "invalid";
   const exact = topics.find((t) => normalize(t[lang].title) === q);
   if (exact) return exact.id;
-  if (urgent.some((re) => re.test(q))) return "urgent";
+  // "Kupima ... kwa damu" names a blood test. Other warning cues still apply.
+  const symptoms = q.replace(/\bkupima (kaswende|kisukari) kwa damu\b/g, " ");
+  if (urgent.some((re) => re.test(symptoms))) return "urgent";
   if (personal.test(q.replace(/(?:^| )b9(?= |$)/g, ""))) return "care";
   if (outside(q)) return "unknown";
   const [first, next] = rank(q, lang);

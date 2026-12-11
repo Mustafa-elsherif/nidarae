@@ -52,6 +52,13 @@ test("no suggestions for high risk or personal requests", () => {
     new Set(["fish", "coffee"]),
   );
 });
+test("blood testing context preserves separate warning cues", () => {
+  assert.notEqual(search("kupima kaswende kwa damu", "sw"), "urgent");
+  assert.equal(
+    search("kupima kaswende kwa damu na maumivu ya kifua", "sw"),
+    "urgent",
+  );
+});
 test("validation and unsupported content", () => {
   for (const q of [null, {}, "", " ".repeat(8), "?", "x".repeat(301)])
     assert.equal(search(q, "en"), "invalid");
