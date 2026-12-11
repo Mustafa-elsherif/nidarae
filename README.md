@@ -1,206 +1,76 @@
-﻿# 🌍 Multilingual Health Question Answering for Low-Resource African Languages
+# Nidarae
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-red?style=for-the-badge&logo=streamlit)](https://multilingual-health-app.streamlit.app/)
-[![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python)](https://www.python.org/)
-[![Transformers](https://img.shields.io/badge/HuggingFace-Transformers-yellow?style=for-the-badge&logo=huggingface)](https://huggingface.co/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-red?style=for-the-badge&logo=pytorch)](https://pytorch.org/)
+A browser-based guide to maternal and reproductive health in English, Kiswahili and Arabic. Explore ten questions about pregnancy, breastfeeding and sexually transmitted infections. Each answer links to an English-language CDC source.
 
-A multilingual question-answering system developed for the **Zindi & ITU Multilingual Health Question Answering Challenge**, in collaboration with HASH (Hub for AI in Maternal, Sexual and Reproductive Health).
+**Educational preview.** The guide cannot assess symptoms, diagnose conditions or calculate doses. It can miss emergencies. Seek immediate medical help for urgent concerns. The [CDC warning signs guide](https://www.cdc.gov/hearher/maternal-warning-signs/index.html) covers pregnancy and the year after delivery.
 
-The goal is to generate accurate answers to maternal, sexual, and reproductive health (MSRH) questions in the same language as the input question across multiple low-resource African languages.
+![English guide with a search field, urgent help link and two topic sections](docs/guide.png)
 
----
+## Using the guide
 
-## Live Demo
+Choose the language you want to search in. Type a short question or select a title. Try “coffee”, “kahawa” or “قهوة” in the matching language. If the wording is uncertain, select a suggested title or browse the full list. Follow the source link to check the original page and its scope.
 
-Try the deployed Streamlit dashboard:
+[View the Arabic mobile experience](docs/arabic.png)
 
-https://multilingual-health-app.streamlit.app/
+The guide uses US sources. Guidance can vary by location. The summaries and translations have not received clinical review. No CDC endorsement is implied.
 
-### Features
+## Run locally
 
-* Dataset overview and language distribution
-* Per-language model performance breakdown (ROUGE-1 / ROUGE-L)
-* Full approach and methodology summary
+Use Node.js 24 or 26 with npm. Chrome is needed for browser tests and screenshots. The site itself needs only a modern browser.
 
-> The dashboard displays results from the trained model; it does not run live inference in the cloud.
-
----
-
-## Author
-
-**Mustafa Elsherif**
-
-Email: mustafaelsherif99@gmail.com
-
-LinkedIn: https://www.linkedin.com/in/mustafa-elsherif-77b74729a
-
----
-
-## Challenge Overview
-
-This project addresses multilingual health question answering across five languages and eight language-country configurations.
-
-| Language Configuration | Language | Country  |
-| ----------------------- | -------- | -------- |
-| Eng_Uga                 | English  | Uganda   |
-| Eng_Gha                 | English  | Ghana    |
-| Eng_Eth                 | English  | Ethiopia |
-| Eng_Ken                 | English  | Kenya    |
-| Aka_Gha                 | Akan     | Ghana    |
-| Amh_Eth                 | Amharic  | Ethiopia |
-| Lug_Uga                 | Luganda  | Uganda   |
-| Swa_Ken                 | Swahili  | Kenya    |
-
-The model receives a health-related question and generates a natural-language answer in the same language.
-
----
-
-## Dataset
-
-| Split      | Samples |
-| ---------- | ------: |
-| Train      |  29,815 |
-| Validation |   6,686 |
-| Test       |   2,618 |
-
-Competition data is not included in this repository. Download the dataset from Zindi and place the following files inside the data/ directory:
-
-```text
-data/
-├── Train.csv
-├── Val.csv
-├── Test.csv
-└── SampleSubmission.csv
+```sh
+npm ci --ignore-scripts
+npm start
 ```
 
----
+Open [the local guide](http://127.0.0.1:4173/). Restart the server after edits. No account, API key, data download, GPU or model checkpoint is required.
 
-## Model Approach
+## How it works
 
-### Base Model
-
-google/mt5-small
-
-A multilingual sequence-to-sequence Transformer model fine-tuned jointly on all language subsets.
-
-### Input Prompt Format
-
-```text
-answer health question in Aka_Gha: <question>
+```mermaid
+flowchart TD
+  Q[Question + selected language] --> N[Unicode normalization]
+  N --> S{Safety and scope checks}
+  S -->|Potential danger| U[Immediate care guidance]
+  S -->|Personal advice or dose| P[Refer to professional care]
+  S -->|Search| R[Rank localized index]
+  R -->|Unique full match| T[Fixed topic]
+  R -->|Uncertain| C[Clarify or browse]
+  C -->|Reader selects a title| T
+  T --> A[Localized summary + source link]
 ```
 
-### Why mT5-Small?
+The JavaScript search module builds a small vocabulary with document frequencies at startup. It scores word overlap with localized titles and synonyms. Safety patterns run across all three languages. Answers come from the bundled library. No text generation, server inference, telemetry or question history is involved.
 
-Training was performed on an 8GB GPU. Larger variants such as mT5-Base and mT5-Large were benchmarked but required substantially longer training times and exceeded practical resource constraints.
+## Evaluation
 
-mT5-Small provided stable training behavior, reasonable memory usage, fast experimentation cycles, and competitive multilingual performance.
+A separate set of 30 manually written paraphrases produced these top-one results. A simple baseline chooses the title with the most overlapping words. The guide can decline to answer.
 
----
+| Language  | Baseline correct | Guide correct | Abstained | Incorrect topic |
+| --------- | ---------------: | ------------: | --------: | --------------: |
+| English   |             6/10 |          6/10 |         4 |               0 |
+| Kiswahili |             6/10 |          6/10 |         4 |               0 |
+| Arabic    |             8/10 |          5/10 |         5 |               0 |
 
-## Training Configuration
+On the broader historical challenge inputs the guide returned direct answers for only 4 of 1,462 English prompts and 0 of 229 Swahili prompts. Use keywords or the topic index for this limited collection.
 
-| Parameter                   | Value     |
-| ---------------------------- | --------- |
-| Model                         | mT5-Small |
-| Epochs                        | 3         |
-| Learning Rate                 | 3e-4      |
-| Max Input Length               | 128       |
-| Max Target Length              | 256       |
-| Batch Size                     | 2         |
-| Gradient Accumulation Steps    | 8         |
-| Effective Batch Size           | 16        |
-| Precision                      | bf16      |
-| Random Seed                    | 42        |
+The guide matched the expected route on 15 additional safety and unsupported prompts. These small, author-written checks measure routing only. [Evaluation notes](docs/evaluation.md) cover development results, failure cases, the follow-up clarification experiment and historical mT5 work.
 
----
+## Verify and deploy
 
-## Decoding Strategy
-
-| Parameter            | Value |
-| --------------------- | ----- |
-| num_beams              | 4     |
-| no_repeat_ngram_size   | 3     |
-| repetition_penalty     | 1.3   |
-
----
-
-## Local Validation Results
-
-| Metric     |  Score |
-| ----------- | -----: |
-| ROUGE-1 F1   | 0.2713 |
-| ROUGE-L F1   | 0.1979 |
-
-### Key Observations
-
-* English and Akan subsets achieved the strongest performance.
-* Amharic remained the most challenging language.
-* Ge'ez script tokenization appears to be a major bottleneck.
-
----
-
-## Repository Structure
-
-```text
-.
-├── data/
-├── src/
-│   ├── explore_data.py
-│   ├── train_baseline.py
-│   ├── evaluate_model.py
-│   └── generate_submission.py
-├── models/
-├── submissions/
-├── .streamlit/
-│   └── config.toml
-├── dashboard.py
-├── requirements.txt
-├── requirements-dashboard.txt
-└── README.md
+```sh
+npm run check
+npm test
+npm run evaluate
+npm run build
+npm run browser
+npm run preview
 ```
 
-### Scripts
+The check script runs JavaScript syntax checks and Prettier. Browser tests run the built files in headless Chrome, including accessibility scans, and refresh the two product screenshots. The preview command renders the social image. Run the browser suite with port 4173 free.
 
-| Script                  | Description                               |
-| ------------------------ | ------------------------------------------ |
-| explore_data.py           | Dataset exploration and analysis           |
-| train_baseline.py         | Model training pipeline                    |
-| evaluate_model.py          | Validation evaluation                      |
-| generate_submission.py     | Test inference and submission generation   |
-| dashboard.py                | Streamlit dashboard                        |
+Deploy only `dist/`. See [hosting and release checks](docs/deployment.md), [source management](docs/evidence.md), [security and privacy](SECURITY.md) and [release notes](CHANGELOG.md).
 
----
+## Credits
 
-## Reproducing Results
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python src/train_baseline.py
-python src/evaluate_model.py
-python src/generate_submission.py
-streamlit run dashboard.py
-```
-
----
-
-## Technologies Used
-
-Python, PyTorch, Hugging Face Transformers, Pandas, NumPy, Streamlit, ROUGE Evaluation
-
----
-
-## Reproducibility
-
-* Fixed random seed (42)
-* Open-source libraries only
-* No AutoML systems used
-* Trained exclusively on competition-provided data
-
----
-
-## License
-
-This repository is intended for research and educational purposes. Please comply with the original competition rules, dataset licenses, and usage policies provided by Zindi and ITU.
+Maintained by [Mustafa ElSherif](https://github.com/Mustafa-elsherif). Original code is under the [MIT license](LICENSE). CDC materials and historical challenge data retain their respective terms. The shipped guide contains original summaries and source links. It does not ship challenge records or predictions.

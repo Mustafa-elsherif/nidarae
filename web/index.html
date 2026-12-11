@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nidarae • Maternal & reproductive health</title>
+    <meta
+      name="description"
+      content="Explore pregnancy, breastfeeding and sexual health questions in English, Swahili and Arabic with links to CDC sources."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="./mark.svg" width="42" height="42" alt="" />Nidarae
+      </div>
+      <select disabled id="language" aria-label="Language / Lugha / اللغة">
+        <option value="en" lang="en">English</option>
+        <option value="sw" lang="sw">Kiswahili</option>
+        <option value="ar" lang="ar">العربية</option>
+      </select>
+    </header>
+    <main hidden>
+      <section class="intro">
+        <div id="section"></div>
+        <h1 id="heading"></h1>
+        <form autocomplete="off">
+          <label id="label" for="query"></label>
+          <div class="field">
+            <input
+              aria-describedby="local"
+              id="query"
+              dir="auto"
+              spellcheck="false"
+              autocorrect="off"
+              maxlength="301"
+            /><button id="submit"></button>
+          </div>
+        </form>
+        <small id="local"></small>
+      </section>
+      <aside>
+        <strong id="attention"></strong> <span id="notice"></span>
+        <a id="warning" target="_blank" rel="noreferrer"></a>
+      </aside>
+      <article hidden tabindex="-1" aria-labelledby="result">
+        <h2 id="result"></h2>
+        <p id="answer"></p>
+        <div id="suggestions"></div>
+        <div id="evidence">
+          <small id="reference"></small><br /><a
+            id="source"
+            lang="en"
+            dir="ltr"
+            target="_blank"
+            rel="noreferrer"
+          ></a>
+        </div>
+        <button id="reset"></button>
+      </article>
+      <section class="index">
+        <h2 id="browse"></h2>
+        <div id="list"></div>
+        <h2 id="infection"></h2>
+        <div id="sti"></div>
+      </section>
+      <details>
+        <summary id="about"></summary>
+        <p id="method"></p>
+      </details>
+    </main>
+    <footer>
+      <span id="status" role="status"
+        >Loading Nidarae… If unavailable, reload with JavaScript enabled. For
+        emergencies seek immediate local medical help. <br /><span lang="sw"
+          >Ikiwa ukurasa haupatikani, pakia tena. Katika dharura, tafuta msaada
+          wa matibabu mara moja.</span
+        ><br /><span lang="ar" dir="rtl"
+          >إذا لم يعمل الدليل، أعيدي تحميل الصفحة. في حالة الطوارئ اطلبي مساعدة
+          طبية فورًا.</span
+        ><br /><a href="./">Reload / Pakia tena / إعادة التحميل</a></span
+      >
+    </footer>
+  </body>
+</html>

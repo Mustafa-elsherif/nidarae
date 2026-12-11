@@ -1,0 +1,20 @@
+{
+  "name": "nidarae",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node tests/check.js && prettier --check .",
+    "preview": "node tests/preview.js",
+    "build": "node build.js",
+    "test": "node --test --test-isolation=none tests/core.js",
+    "evaluate": "node tests/evaluate.js && node tests/challenge.js --challenge",
+    "browser": "node tests/browser.js",
+    "start": "node serve.js"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.0",
+    "prettier": "3.10.2"
+  }
+}
