@@ -3,15 +3,22 @@ import { Tokenizer } from "./tokenizers.min.mjs";
 import { createEncoder } from "./encoder.js";
 import { decide } from "./retrieval.js";
 async function load(name) {
-  const response = await fetch("./" + name, { credentials: "omit" });
+  const response = await fetch("./" + name, {
+    credentials: "omit",
+    mode: "same-origin",
+    redirect: "error",
+  });
   if (!response.ok) throw Error("Asset unavailable");
   return response;
 }
 async function start() {
   const { size, chunks } = await (await load("manifest.json")).json();
+  if (size !== 118308185 || chunks.length !== 6)
+    throw Error("Unexpected model manifest");
   const bytes = new Uint8Array(size);
   let offset = 0;
-  for (const [name, hash] of chunks) {
+  for (const [index, [name, hash]] of chunks.entries()) {
+    if (name !== `e5-${index}.bin`) throw Error("Unexpected model part");
     const data = await (await load(name)).arrayBuffer();
     const actual = Array.from(
       new Uint8Array(await crypto.subtle.digest("SHA-256", data)),
