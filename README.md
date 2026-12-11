@@ -1,5 +1,7 @@
 # Nidarae
 
+[Open the live guide](https://mustafa-elsherif.github.io/nidarae/) · [How search works](docs/model.md) · [Evaluation and limitations](docs/evaluation.md)
+
 A multilingual guide to maternal and reproductive health. Search in English, Kiswahili or Arabic and check the source behind each answer. The guide covers 26 questions, from planning a pregnancy to feeding a newborn, contraception and sexual health.
 
 ![The Nidarae search page and topic navigation](docs/search.png)
@@ -76,7 +78,7 @@ npm run neural
 npm run preview
 ```
 
-The first evaluation command preserves earlier regression fixtures. The benchmark recomputes the comparison from the current index and saves [per-language results](docs/results.json). Browser tests refresh screenshots. Serve only the built `dist/` directory over HTTPS with the [documented headers](docs/deployment.md).
+The first evaluation command preserves earlier regression fixtures. The benchmark recomputes the comparison from the current index and saves [per-language results](docs/results.json). Browser tests refresh screenshots. Serve only the built `dist/` directory over HTTPS. See [hosting and security policies](docs/deployment.md).
 
 [Privacy and security](SECURITY.md) · [Release notes](CHANGELOG.md) · [MIT license](LICENSE)
 
