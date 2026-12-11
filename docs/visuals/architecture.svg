@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 528" width="480" height="528" role="img">
+<title>Inside the browser</title>
+<rect width="480" height="528" rx="8" fill="#f3f5ef"/>
+<g font-family="Georgia, serif">
+<text x="20" y="39" font-size="25" font-weight="700" fill="#124d49">Inside the browser</text>
+<g transform="translate(0,58)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#124d49"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#a84222">01</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#124d49">GitHub Pages</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Static guide, language files and search index</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#a84222" stroke-width="3"/>
+</g>
+<g transform="translate(0,152)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#124d49"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#a84222">02</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#124d49">Main thread</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Local rules and keyword search run first</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#a84222" stroke-width="3"/>
+</g>
+<g transform="translate(0,246)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#124d49"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#a84222">03</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#124d49">Optional worker</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Tokenizer and frozen E5 run in WebAssembly</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#a84222" stroke-width="3"/>
+</g>
+<g transform="translate(0,340)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#124d49"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#a84222">04</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#124d49">Topic ranking</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Projected prototypes plus lexical evidence</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#a84222" stroke-width="3"/>
+</g>
+<g transform="translate(0,434)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#124d49"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#a84222">05</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#124d49">Reader interface</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Safety guidance, title choices or a summary</text>
+</g>
+
+</g>
+</svg>
